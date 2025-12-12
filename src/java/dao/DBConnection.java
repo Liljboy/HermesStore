@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/hermes_store";
     private static final String USER = "root";
-    private static final String PASSWORD = "@msterlyCA002";
+    private static final String PASSWORD = "mots de passe";
 
     public static Connection getConnection() {
         try {
