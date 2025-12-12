@@ -1,0 +1,360 @@
+/*
+=====================================================
+    0. VARIABLES GLOBALES (Thème Hermes)
+=====================================================
+*/
+:root {
+    --hermes-bleu: #0A3962;      /* Bleu foncé principal */
+    --hermes-or: #FFC400;        /* Or principal (boutons, accents) */
+    --fond-page: #f4f7f9;        /* Fond de page général (gris très clair) */
+    --texte-fonce: #333333;      /* Texte principal */
+    --texte-moyen: #666666;      /* Texte secondaire */
+    --fond-champ: #f5f5f5;       /* Fond des champs/cartes claires */
+    --rouge-erreur: #c0392b;     /* Rouge d'erreur */
+    --ombre-douce: 0 4px 12px rgba(0, 0, 0, 0.08); /* Ombre pour les cartes */
+    --gris-bordure: #e0e0e0;     /* Bordure des champs */
+}
+
+
+/*
+=====================================================
+    1. BASE ET LAYOUT GÉNÉRAL
+=====================================================
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--fond-page);
+}
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;    
+}
+
+/*
+=====================================================
+    2. MENU LATÉRAL (SIDEBAR) - FIXE
+=====================================================
+*/
+.sidebar-menu {
+    width: 250px;
+    background-color: var(--hermes-bleu); 
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+    
+    /* CORRECTION : Rendre le menu fixe */
+    position: fixed; 
+    height: 100vh; 
+    top: 0;
+    left: 0;
+    overflow-y: auto; 
+}
+
+.user-info-mini {
+    text-align: center;
+    padding: 10px 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info-mini i {
+    font-size: 40px;
+    color: var(--hermes-or); 
+    margin-bottom: 10px;
+}
+
+/* Navigation */
+.dashboard-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dashboard-nav li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.dashboard-nav li a:hover {
+    background-color: #1a517c; 
+}
+
+/* Élément actif */
+.dashboard-nav li.active a {
+    background-color: #1a517c; 
+    border-left: 5px solid var(--hermes-or); 
+    padding-left: 15px;
+    font-weight: 600;
+}
+
+.dashboard-nav li i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Bouton Retour */
+.back-to-shop {
+    padding: 20px; 
+    text-align: center;
+    margin-top: auto; 
+}
+
+.back-to-shop a {
+    display: block;
+    padding: 10px;
+    color: var(--hermes-or); 
+    text-decoration: none;
+    border: 1px solid var(--hermes-or);
+    border-radius: 8px; 
+    transition: all 0.3s;
+}
+.back-to-shop a:hover {
+    background-color: var(--hermes-or);
+    color: var(--hermes-bleu); 
+}
+
+/*
+=====================================================
+    3. ZONE DE CONTENU PRINCIPALE (DÉCALÉE)
+=====================================================
+*/
+.dashboard-content-area {
+    flex-grow: 1;
+    padding: 30px;
+    
+    /* CORRECTION : Décaler le contenu de la largeur du menu fixe */
+    margin-left: 250px; 
+}
+
+.dashboard-content-area h1 {
+    color: var(--hermes-bleu);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--gris-bordure);
+    padding-bottom: 10px;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.content-section {
+    background: white;
+    padding: 30px; 
+    border-radius: 12px; 
+    box-shadow: var(--ombre-douce);
+}
+
+/* --- Messages --- */
+.message-succes, .message-erreur {
+    padding: 15px;
+    border-radius: 8px; 
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.message-succes i, .message-erreur i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+.message-succes {
+    background-color: #e8f5e9; 
+    color: #388e3c; 
+    border: 1px solid #c8e6c9;
+}
+.message-erreur {
+    background-color: #ffebee;
+    color: var(--rouge-erreur);
+    border: 1px solid var(--rouge-erreur);
+}
+
+/*
+=====================================================
+    4. SECTION PROFIL (AVEC STYLE UNIFIÉ)
+=====================================================
+*/
+/* --- Styles de Carte Uniformisés (Similaire à .commande-card) --- */
+.profil-details-card, .profil-form-card {
+    border: 1px solid var(--gris-bordure);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); 
+    background: white;
+}
+
+/* --- En-tête de la Carte (Similaire à .commande-header) --- */
+.profil-details-card h3, .profil-form-card h3 {
+    background-color: var(--hermes-bleu); 
+    color: var(--hermes-or); 
+    
+    /* Style de l'en-tête */
+    margin: 0;
+    padding: 15px;
+    font-size: 1.25em;
+    font-weight: 700;
+    border-bottom: none; 
+}
+
+/* --- Contenu de la Carte (Nécessite d'encapsuler le contenu dans un div avec cette classe) --- */
+.profil-details-content, .profil-form-content {
+    padding: 20px 30px; 
+}
+
+.profil-details-card p {
+    margin: 10px 0;
+}
+
+.profil-details-card strong {
+    min-width: 120px;
+    display: inline-block;
+    color: var(--texte-fonce);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: var(--gris-bordure);
+    margin: 30px 0;
+}
+
+/* Formulaire */
+.groupe-champ {
+    margin-bottom: 20px;
+}
+
+.groupe-champ label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texte-fonce);
+}
+
+.groupe-champ input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: var(--fond-champ); 
+}
+
+.groupe-champ input:focus {
+    border-color: var(--hermes-or);
+    box-shadow: 0 0 0 1px var(--hermes-or);
+    background-color: white;
+    outline: none;
+}
+
+.profil-form-card h4 {
+    margin-top: 30px;
+    color: var(--texte-moyen);
+    font-weight: 500;
+    font-size: 1.1em;
+}
+
+.btn-modifier {
+    background-color: var(--hermes-or); 
+    color: var(--hermes-bleu);
+    border: none;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-modifier:hover {
+    background-color: #f0b800; 
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(255, 196, 0, 0.4);
+}
+
+/*
+=====================================================
+    5. SECTION COMMANDES (HISTORIQUE)
+=====================================================
+*/
+.commande-card {
+    border: 1px solid var(--gris-bordure);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.commande-header {
+    background-color: var(--hermes-bleu); 
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.commande-header h4 {
+    margin: 0;
+    font-size: 1.25em;
+    color: var(--hermes-or); 
+}
+
+.commande-header span {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.commande-details-summary {
+    padding: 15px;
+    background-color: var(--fond-champ); 
+    border-bottom: 1px solid var(--gris-bordure);
+}
+
+.commande-details-summary p {
+    margin: 5px 0;
+    color: var(--texte-moyen);
+}
+
+.commande-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #27ae60; 
+    margin-top: 10px !important;
+}
+
+/* Tableau des articles */
+.commande-articles-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.commande-articles-table th, .commande-articles-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.commande-articles-table th {
+    background-color: #fcfcfc;
+    font-weight: 600;
+    color: var(--texte-fonce);
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.empty-message {
+    padding: 30px;
+    text-align: center;
+    color: var(--texte-moyen);
+    font-size: 1.1em;
+    background-color: #fcfcfc;
+    border-radius: 8px;
+}

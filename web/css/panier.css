@@ -1,0 +1,338 @@
+/*
+=====================================================
+    0. VARIABLES GLOBALES (Thème Hermes)
+=====================================================
+*/
+:root {
+    --hermes-bleu: #0A3962;      /* Bleu Marine (Primaire) */
+    --hermes-or: #FFC400;        /* Jaune Vif (Secondaire / Fond Or) */
+    --fond-carte: #ffffff;       /* Fond général / Blanc */
+    --texte-titre: #1a1a1a;      /* Titres et Texte principal sur fond clair */
+    --texte-corps: #555555;      /* Texte secondaire */
+    --bordure-couleur: #e0e0e0;  /* Gris des bordures / Fond de page */
+    --rouge-erreur: #c0392b;     /* Accentuation (prix final, erreur) */
+    --ombre-legere: 0 2px 5px rgba(0, 0, 0, 0.07);
+    --ombre-moyenne: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bordure-couleur);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/*
+=====================================================
+    2. STYLE DE LA MODALE / CONTENEUR PRINCIPAL
+=====================================================
+*/
+
+#panier-modal.modal {
+    display: block;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0;
+    background-color: var(--fond-carte);
+    border-radius: 8px;
+    box-shadow: var(--ombre-moyenne);
+}
+
+/* --- TITRE HARMONISÉ (STYLE COMMANDE/PROFIL) --- */
+h2 {
+    background-color: var(--hermes-bleu);
+    color: var(--hermes-or);
+    border-bottom: none;
+    padding: 15px 30px;
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.session-message {
+    padding: 10px 30px;
+    margin-bottom: 20px;
+    background-color: #e6ffed;
+    color: #008000;
+    border: 1px solid #c8e6c9;
+}
+
+.panier-vide {
+    text-align: center;
+    padding: 50px 30px;
+    font-size: 1.2rem;
+    color: var(--texte-corps);
+}
+
+/*
+=====================================================
+    3. STRUCTURE MODERNE (Cartes Produit)
+=====================================================
+*/
+
+.panier-content-area {
+    background-color: transparent;
+    padding: 20px 30px;
+}
+
+.panier-liste-articles {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: none;
+}
+
+.panier-article-card {
+    background-color: var(--fond-carte);
+    border: 1px solid var(--bordure-couleur);
+    border-radius: 8px;
+    box-shadow: var(--ombre-legere);
+    transition: box-shadow 0.2s;
+    padding: 20px;
+}
+
+.panier-article-card:hover {
+    box-shadow: var(--ombre-moyenne);
+}
+
+.panier-article-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0;
+    border-bottom: none;
+}
+
+.article-gauche {
+    display: flex;
+    gap: 25px;
+    flex-grow: 1;
+    padding-right: 20px;
+}
+
+.article-image img {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Détails */
+.article-titre {
+    font-weight: 700;
+    color: var(--texte-titre);
+}
+.article-description, .article-prix-unitaire {
+    color: var(--texte-corps);
+}
+.article-prix-unitaire {
+    font-size: 0.9rem;
+}
+.article-stock {
+    color: #008000;
+    font-weight: 500;
+}
+
+/* Prix / Sous-total */
+.article-prix {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texte-titre);
+    text-align: right;
+    white-space: nowrap;
+}
+
+/*
+=====================================================
+    4. ACTIONS ET BOUTONS
+=====================================================
+*/
+
+.article-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Sélecteur de Quantité */
+.quantite-select {
+    padding: 6px 10px;
+    border: 1px solid var(--bordure-couleur);
+    background-color: var(--fond-carte);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* Boutons d'action textuels (Supprimer) */
+.btn-text-action {
+    color: var(--hermes-bleu); /* Couleur Hermes */
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.btn-text-action:hover {
+    color: var(--rouge-erreur);
+    text-decoration: underline;
+}
+.action-separator {
+    color: var(--bordure-couleur);
+    font-size: 1.1rem;
+}
+
+/*
+=====================================================
+    5. TOTAL ET BOUTONS DE CAISSE
+=====================================================
+*/
+
+.total-section {
+    background-color: var(--fond-carte);
+    text-align: right;
+    padding: 20px 30px 30px 30px;
+    border-top: 2px solid var(--bordure-couleur);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.total-section h3 {
+    color: var(--hermes-bleu);
+}
+
+.total-section h3 span {
+    color: var(--rouge-erreur);
+    font-size: 1.8rem;
+}
+
+/* Boutons d'action */
+.actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    font-weight: 700;
+    margin-left: 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+/* Bouton principal (Caisses) */
+.btn-checkout {
+    background-color: var(--hermes-or);
+    color: var(--hermes-bleu);
+    border: 1px solid var(--hermes-or);
+    box-shadow: var(--ombre-legere);
+}
+.btn-checkout:hover {
+    background-color: #ffda6a;
+}
+
+/* Bouton secondaire (Retour) */
+.btn-retour {
+    background-color: transparent;
+    color: var(--hermes-bleu);
+    border: 1px solid var(--hermes-bleu);
+}
+.btn-retour:hover {
+    background-color: var(--hermes-bleu);
+    color: var(--fond-carte);
+}
+
+/* Style Panier Vide */
+.empty-cart-actions {
+    padding-top: 0;
+}
+.empty-cart-actions .btn-primary-style {
+    background-color: var(--hermes-or);
+    color: var(--hermes-bleu);
+    border: 1px solid var(--hermes-or);
+    max-width: 300px;
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.empty-cart-actions .actions {
+    justify-content: center;
+}
+
+/*
+=====================================================
+    6. ADAPTATION MOBILE
+=====================================================
+*/
+
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+
+    .modal-content h2,
+    .session-message,
+    .panier-content-area,
+    .total-section {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .panier-article-card {
+        padding: 15px;
+    }
+
+    .panier-article-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .article-gauche {
+        flex-direction: row;
+        gap: 15px;
+        padding-right: 0;
+    }
+
+    .article-image img {
+        width: 80px;
+    }
+
+    .article-prix {
+        font-size: 1.3rem;
+        width: 100%;
+        border-top: 1px dashed var(--bordure-couleur);
+        padding-top: 10px;
+        margin-top: 10px;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .actions a {
+        margin-left: 0;
+        text-align: center;
+    }
+}

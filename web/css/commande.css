@@ -1,0 +1,365 @@
+/*
+=====================================================
+    0. VARIABLES GLOBALES HERMES (Pour la cohérence)
+=====================================================
+*/
+:root {
+    --hermes-bleu: #0A3962;        /* Bleu foncé principal */
+    --hermes-or: #FFC400;          /* Or principal (boutons, accents) */
+    --fond-page: #f4f7f9;          /* Fond de page général (gris très clair) */
+    --fond-carte: #ffffff;         /* Fond des cartes et des zones claires */
+    --texte-fonce: #333333;        /* Texte principal */
+    --texte-moyen: #666666;        /* Texte secondaire */
+    --gris-bordure: #e0e0e0;       /* Bordure des champs/fonds */
+    --rouge-erreur: #c0392b;       /* Rouge d'erreur/danger */
+    --ombre-douce: 0 4px 12px rgba(0, 0, 0, 0.08); /* Ombre pour les cartes */
+}
+
+
+/* =======================================
+ * 1. Styles Généraux et Mise en Page
+ * ======================================= */
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--fond-page);
+    margin: 0;
+    padding: 0;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.checkout-header h1 {
+    color: var(--hermes-bleu);
+    font-weight: 700;
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+}
+
+/* --- Cartes de Contenu (Harmonisation des ombres et bordures) --- */
+.checkout-form-section {
+    flex: 2;
+    padding: 20px;
+    background: var(--fond-carte);
+    border-radius: 8px;
+    box-shadow: var(--ombre-douce);
+    border: 1px solid var(--gris-bordure);
+}
+
+.order-summary {
+    flex: 1;
+    padding: 20px;
+    background: var(--fond-carte);
+    border-radius: 8px;
+    box-shadow: var(--ombre-douce);
+    border: 1px solid var(--gris-bordure);
+}
+
+/* 🚨 EN-TÊTES DE SECTION HARMONISÉS (Style commande/profil) */
+.checkout-form-section h2, .order-summary h2 {
+    font-size: 1.5em;
+    color: var(--hermes-or);
+    background-color: var(--hermes-bleu);
+    margin: -20px -20px 20px -20px;
+    padding: 15px 20px;
+    border-bottom: none;
+    
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* =======================================
+ * 2. Styles du Formulaire
+ * ======================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--texte-fonce);
+}
+
+.commande-form input,
+.commande-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: #fcfcfc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.commande-form input:focus,
+.commande-form textarea:focus {
+    border-color: var(--hermes-or);
+    box-shadow: 0 0 0 1px var(--hermes-or);
+    outline: none;
+    background-color: var(--fond-carte);
+}
+
+
+/* =======================================
+ * 3. Options de Paiement (Invisible car pas de bordure)
+ * ======================================= */
+
+.payment-method-selection {
+    margin-bottom: 10px; 
+}
+
+/* MonCash option invisible (pour le radio button) */
+.payment-option {
+    display: none; /* Cache la section MonCash d'option (laisse seulement le bouton de soumission) */
+}
+
+/* =======================================
+ * 4. Boutons du Formulaire
+ * ======================================= */
+
+/* 🚩 NOUVEAU : Conteneur Flex pour aligner les boutons côte à côte */
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* 🚩 NOUVEAU : Conteneur pour l'image MonCash (soumission) */
+.moncash-submit-wrapper {
+    flex: 2; /* Prend plus de place que le bouton de retour */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Simule le padding d'un bouton de 55px de hauteur */
+    padding: 10px 0; 
+    
+    background-color: transparent; 
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.moncash-submit-wrapper:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.moncash-full-logo-submit {
+    width: 100%;
+    height: auto;
+    max-height: 55px; /* La hauteur de l'image est celle du bouton */
+    display: block;
+    object-fit: contain;
+}
+
+/* 🚩 BOUTON DE RETOUR AU PANIER STYLISÉ COMME UN BOUTON ENCADRÉ */
+.back-to-cart {
+    flex: 1; /* Prend moins de place */
+    text-align: center;
+    color: var(--hermes-bleu);
+    text-decoration: none;
+    font-weight: 600;
+    
+    /* Styles de bouton */
+    display: block;
+    padding: 13px 15px;
+    border: 2px solid var(--hermes-bleu); /* Encadrement bleu */
+    background-color: transparent;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 1em;
+}
+
+.back-to-cart:hover {
+    background-color: var(--hermes-bleu);
+    color: var(--fond-carte);
+}
+
+
+/* =======================================
+ * 5. Récapitulatif de Commande
+ * ======================================= */
+
+.items-list-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid var(--gris-bordure);
+    border-radius: 5px;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th, .items-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gris-bordure);
+}
+
+.items-table thead th {
+    background-color: #f7f7f7;
+    font-weight: 600;
+    color: var(--texte-fonce);
+}
+
+.text-right {
+    text-align: right;
+}
+
+.total-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-top: 2px solid var(--gris-bordure);
+    margin-top: 15px;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--texte-fonce);
+}
+
+.total-amount {
+    color: var(--rouge-erreur); 
+}
+
+.note-frais-livraison {
+    font-size: 0.9em;
+    color: var(--texte-moyen);
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--gris-bordure);
+}
+
+
+/* =======================================
+ * 6. VUE DE CONFIRMATION FINALE (Après Soumission)
+ * ======================================= */
+
+.confirmation-container-final {
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 30px;
+    text-align: center;
+    background: var(--fond-carte);
+    border-radius: 10px;
+    box-shadow: var(--ombre-douce);
+    border: 1px solid #c3e6cb;
+}
+
+.confirmation-box {
+    padding: 20px;
+}
+
+.confirmation-icon {
+    color: #28a745; 
+    font-size: 5em;
+    margin-bottom: 20px;
+}
+
+.confirmation-box h2 {
+    color: var(--hermes-bleu); 
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.confirmation-message-text {
+    font-size: 1.1em;
+    color: var(--texte-fonce);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.confirmation-instruction {
+    color: var(--texte-moyen);
+    margin-bottom: 30px;
+}
+
+.btn-dashboard-final, .btn-home {
+    display: inline-block;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    margin: 0 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-dashboard-final {
+    background-color: var(--hermes-or);
+    color: var(--hermes-bleu);
+    border: 1px solid var(--hermes-or);
+}
+
+.btn-dashboard-final:hover {
+    background-color: #e0a800;
+}
+
+.btn-home {
+    background-color: transparent;
+    color: var(--hermes-bleu);
+    border: 1px solid var(--hermes-bleu);
+}
+
+.btn-home:hover {
+    background-color: var(--hermes-bleu);
+    color: var(--fond-carte);
+}
+
+/* =======================================
+ * 7. ADAPTATION MOBILE (Basique)
+ * ======================================= */
+
+@media (max-width: 768px) {
+    .content-wrapper {
+        flex-direction: column;
+    }
+    
+    .checkout-form-section, .order-summary {
+        margin-bottom: 20px;
+        padding: 15px;  
+    }
+
+    .checkout-form-section h2, .order-summary h2 {
+        margin: -15px -15px 20px -15px;
+        padding: 15px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .moncash-submit-wrapper, .back-to-cart {
+        width: 100%;
+        flex: none;
+    }
+    
+    .moncash-full-logo-submit {
+        max-height: 50px;
+    }
+
+    .btn-dashboard-final, .btn-home {
+        display: block;
+        margin: 10px 0;
+    }
+}

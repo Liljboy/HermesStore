@@ -1,0 +1,184 @@
+
+:root {
+    --primary-color: #007bff; /* Bleu d'accentuation */
+    --text-dark: #333;
+    --background-light: #f8f9fa;
+    --border-color: #e0e0e0;
+    --cart-badge-color: #dc3545; /* Rouge pour la notification */
+}
+
+
+.header-container {
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); 
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+}
+
+/* --- Logo du Store --- */
+.header-top .logo {
+    display: flex; 
+    align-items: center;
+    padding-right: 20px;
+}
+
+.header-top .logo img.logo-hermes {
+    /* Taille ajustée pour le petit logo en haut à gauche */
+    height: 45px; 
+    width: auto;
+}
+
+/* --- Barre de Recherche (Style Épuré) --- */
+.header-top .search-bar {
+    flex-grow: 1;
+    max-width: 600px; 
+    margin: 0 20px;
+}
+
+.search-form-modern {
+    display: flex;
+    /* Bordure fine autour de l'ensemble du champ de recherche */
+    border: 1px solid var(--primary-color); 
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-select {
+    padding: 10px;
+    border: none;
+    background-color: var(--background-light);
+    outline: none;
+    cursor: pointer;
+    border-right: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    line-height: 1;
+}
+
+.search-button:hover {
+    background-color: #0056b3;
+}
+
+.search-button .icon-search {
+    font-size: 16px;
+}
+
+/* --- Utilisateur et Panier (Widgets d'Icônes) --- */
+.header-top .user,
+.header-top .panier {
+    /* Assure que ces conteneurs s'alignent correctement */
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.user-icon-link, .cart-icon-link {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    padding: 5px;
+    transition: color 0.3s;
+}
+
+.user-icon-link:hover, .cart-icon-link:hover {
+    color: var(--primary-color);
+}
+
+/* NOUVEAU: Cible les images d'icônes directement pour définir leur taille */
+.user-icon-link .icon img,
+.cart-icon-link .icon img {
+    /* Taille standard pour une icône de header */
+    height: 30px; 
+    width: 30px;
+    object-fit: contain; /* S'assure que l'image s'affiche correctement */
+    line-height: 1;
+    margin-bottom: 3px;
+    /* Optionnel: Ajoute un filtre pour les rendre noires ou bleues si elles sont en couleur */
+    /* filter: grayscale(100%); */
+}
+
+
+/* Panier spécifique avec la bulle de notification */
+.cart-icon-link {
+    position: relative;
+    padding-right: 5px; 
+}
+
+.cart-icon-link .cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px; 
+    background-color: var(--cart-badge-color);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    font-size: 11px;
+    font-weight: bold;
+    min-width: 10px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+
+
+.separator-line {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.header-categories {
+    padding: 10px 30px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 25px; 
+    background-color: var(--background-light);
+    border-top: 1px solid var(--border-color);
+    font-size: 15px;
+}
+
+.header-categories a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.header-categories a:hover {
+    color: var(--primary-color);
+}
+
+.header-categories a.all-categories {
+    font-weight: 700;
+    color: var(--primary-color);
+}
